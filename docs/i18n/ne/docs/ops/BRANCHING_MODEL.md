@@ -47,15 +47,15 @@ flowchart LR
 
 - जमेको `release/vX.Y.Z` त्यो जहाजको लागि रिलिज कप्तानको हो।
 - अर्को चक्रको `release/vX+1` जमेको टिपबाट काटिएको छ त्यसैले योगदानकर्ताहरूले अवतरण कार्य जारी राख्छन्।
-- खुला PRs जुन अझै पनि जमेको शाखा लक्षित हुनुपर्छ** पुन: लक्षित** सक्रिय (उच्चतम) `release/v*` शाखामा।
+- खुल्ला PRs जुन अझै पनि जमेको शाखा लक्षित हुनुपर्छ** पुन: लक्षित** सक्रिय (उच्चतम) `release/v*` शाखामा।
 
 तपाईले चाहानु भएको शाखा मर्जयोग्य छ भनी मान्नु अघि खुला फ्रिजको लागि जाँच गर्नुहोस्:
 
 ```bash
-gh issue list --repo diegosouzapw/OmniRoute --label release-freeze --state open
+gh issue list --repo cheaper-inference/OmniRoute --label release-freeze --state open
 ```
 
-मर्ज मेकानिक्स (मालिक `queue` लेबल → Mergify) लाई [MERGE_TRAIN.md](./MERGE_TRAIN.md) मा दस्तावेज गरिएको छ।
+मर्ज मेकानिक्स (मालिक `queue` लेबल → Mergify) [MERGE_TRAIN.md](./MERGE_TRAIN.md) मा दस्तावेज गरिएको छ।
 
 > **2026-11-19: Mergify मर्ज कतार सेवानिवृत्त भएको छ** (मालिकको निर्णय)। `.mergify.yml` अब लाम परिभाषित गर्दैन र पुल अनुरोध मर्ज वा पुन: लेख्ने Mergify आदेशहरूलाई अस्वीकार गर्दछ। रिलिज PRs रिपोजिटरी नियमसेट अन्तर्गत हातले मर्ज गरिएको छ "सक्रिय रिलीजमा हरियो गेटहरू आवश्यक छ" (`Gate / CI` + `Gate / Quality`) omni-queue लाइभ मोडमा नचल्दासम्म, र त्यसपछि omni-queue मार्फत ( [OMNI_QUEUE.md](./OMNI_QUEUE.md) )। `queue` लेबलले अब केहि पनि मर्ज गर्दैन।
 

@@ -4,7 +4,7 @@
 
 ---
 
-> **Verzia:** v3.8.44** Posledná aktualizácia:** 2026-10-28** publikum:** Inžinieri pridávajú, udržiavajú alebo ladia vstavané služby (9Router, CLIProxyAPI, Mux, Bifrost, open-wa, LLMLingua, sing-box).
+> **Verzia:** v3.8.44** publikum:** Inžinieri pridávajú, udržiavajú alebo ladia vstavané služby (9Router, CLIProxyAPI, Mux, Bifrost, open-wa, LLMLingua, sing-box).
 
 Vstavané služby sú lokálne nainštalované nástroje sprievodcu procesov, ktoré OmniRoute inštaluje, dohliada a odhaľuje ako prvotriedne ciele smerovania. Na rozdiel od externých poskytovateľov (ku ktorým sa dostanete cez internet prostredníctvom kľúčov API ), vstavané služby bežia na rovnakom počítači ako OmniRoute a komunikujú cez slučku.
 
@@ -29,23 +29,23 @@ Vstavané služby sú lokálne nainštalované nástroje sprievodcu procesov, kt
 
 Je zabudovaných osem služieb:
 
-| servis          | npm balík                           | Predvolený port | Účel                                                                                                                                                                                                                                                                                                                                              |
-| --------------- | ----------------------------------- | :-------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **9 Smerovač**  | `9router`                           |      20130      | AI router, ktorý môže OmniRoute použiť ako sub-poskytovateľ. Modely vystavené ako `9router/{sub}/{model}`                                                                                                                                                                                                                                         |
-| **CLIProxyAPI** | binárne vydanie GitHub (`cliproxy`) |      8317       | Lokálny proxy adaptér pre overovacie toky CLI Anthropic Poskytuje záložné smerovanie, keď vyprší platnosť tokenov OAuth                                                                                                                                                                                                                           |
-| **Mux**         | `mux` (bezhlavý `mux server`)       |      8322       | Miestny démon-orchestačný démon (coder/mux). Životný cyklus je riadený iba — nie je cieľom smerovania (žiadne LLM proxy).                                                                                                                                                                                                                         |
-| **Bifrost**     | `@maximhq/bifrost`                  |      8080       | Prejsť na backend relé brány AI. Pri behu sa automaticky vyberie podľa trasy relé (`/v1/relay/`)                                                                                                                                                                                                                                                  |
-| **Dario**       | `@askalf/dario`                     |      3456       | Claude-subscription proxy — alternative/failover na CLIProxyAPI pre prevádzku v tvare Claude-Code; vstreknutý kľúč sa zmení `DARIO_ADMIN_TOKEN` hradlujúci svoju riadiacu rovinu `/admin/*` OAuth                                                                                                                                                 |
-| **open-wa**     | `@open-wa/wa-automate`              |      8323       | WhatsApp Webová automatizácia (bezhlavý Chromium cez Puppeteer). Iba — spravuje životný cyklus, nie je cieľom smerovania.                                                                                                                                                                                                                         |
-| **LLMLingua**   | `@atjsh/llmlingua-2`                |      20135      | Postranný vozík rýchlej kompresie — skutočný model LLMLingua-2 ONNX (port JS/TS algoritmu Microsoft). `open-sse/services/compression/engines/llmlingua/index.ts` do nej odošle `/compress` cez HTTP, pričom keď je postranný vozík vypnutý, vráti sa späť na procesné pracovné vlákno. Životný cyklus je riadený iba —, nie je cieľom smerovania. |
-| **sing-box**    | binárne vydanie GitHub (`singbox`)  |      20140      | TPROXY sajdkár podporí transparentné zachytenie proxy `applyTproxy()`(`src/mitm/tproxy/setup.ts`). Inštalátor stiahne pripnuté vydanie overené kontrolným súčtom. Spravované len životným cyklom — nie je cieľ smerovania (žiadne LLM proxying)                                                                                                   |
+| servis          | npm balík                           | Predvolený port | Účel                                                                                                                                                                                                                                                                                                                                                              |
+| --------------- | ----------------------------------- | :-------------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **9 Smerovač**  | `9router`                           |      20130      | AI router, ktorý môže OmniRoute použiť ako sub-poskytovateľ. Modely vystavené ako `9router/{sub}/{model}`                                                                                                                                                                                                                                                         |
+| **CLIProxyAPI** | binárne vydanie GitHub (`cliproxy`) |      8317       | Lokálny proxy adaptér pre overovacie toky CLI Anthropic Poskytuje záložné smerovanie, keď vyprší platnosť tokenov OAuth                                                                                                                                                                                                                                           |
+| **Mux**         | `mux` (bezhlavý `mux server`)       |      8322       | Miestny démon-orchestačný démon (coder/mux). Životný cyklus je spravovaný iba — nie je cieľ smerovania (žiadne LLM proxy).                                                                                                                                                                                                                                        |
+| **Bifrost**     | `@maximhq/bifrost`                  |      8080       | Prejsť na backend relé brány AI. Pri behu sa automaticky vyberie podľa trasy relé (`/v1/relay/`)                                                                                                                                                                                                                                                                  |
+| **Dario**       | `@askalf/dario`                     |      3456       | Claude-subscription proxy — alternative/failover na CLIProxyAPI pre prevádzku v tvare Claude-Code; vstreknutý kľúč sa zmení `DARIO_ADMIN_TOKEN` hradlujúci svoju riadiacu rovinu `/admin/*` OAuth                                                                                                                                                                 |
+| **open-wa**     | `@open-wa/wa-automate`              |      8323       | WhatsApp Webová automatizácia (bezhlavý Chromium cez Puppeteer). Iba — spravuje životný cyklus, nie je cieľom smerovania.                                                                                                                                                                                                                                         |
+| **LLMLingua**   | `@atjsh/llmlingua-2`                |      20135      | Postranný vozík rýchlej kompresie — skutočný model LLMLingua-2 ONNX (port JS/TS algoritmu Microsoft). `open-sse/services/compression/engines/llmlingua/index.ts` do nej odošle `/compress` cez HTTP, pričom sa vráti späť na koncovú časť pracovného vlákna v procese, keď je postranný vozík vypnutý. Životný cyklus je riadený iba —, nie je cieľom smerovania. |
+| **sing-box**    | binárne vydanie GitHub (`singbox`)  |      20140      | TPROXY sajdkár podporuje transparentné zachytenie proxy `applyTproxy()`(`src/mitm/tproxy/setup.ts`). Inštalátor stiahne pripnuté vydanie overené kontrolným súčtom. Spravované len životným cyklom — nie cieľom smerovania (žiadne LLM proxying)                                                                                                                  |
 
 Všetkých osem sa riadi rovnakým modelom dohľadu:
 
 - OmniRoute ich nainštaluje pod `DATA_DIR/services/{name}/` (izolované od vlastného `package.json` OmniRoute)
 - OmniRoute ich vytvára a monitoruje ako podriadené procesy
 - OmniRoute vstrekne efemérny kľúč API do prostredia dieťaťa a otočí ho bez prestojov (ak je to možné)
-- Všetky cesty riadenia (`/api/services/*`) sú**LOCAL_ONLY** — prístupné iba zo spätnej slučky (tvrdé pravidlo č. 17)
+- Všetky cesty riadenia (`/api/services/*`) sú**LOCAL_ONLY** — prístupné iba zo spätnej slučky (tvrdé pravidlo #17)
 
 ### Kľúčové rozhodnutia (z plánu dizajnu)
 
@@ -210,7 +210,7 @@ v používateľskom rozhraní aktivujú súčasne.
 
 ## 4. API odkaz
 
-Všetky trasy pod `/api/services/` sú**LOCAL_ONLY** (iba spätná slučka, pevné pravidlo č. 17). Žiadosti bez spätnej slučky dostávajú `403 LOCAL_ONLY` bez ohľadu na autorizačný token.
+Všetky trasy pod `/api/services/` sú**LOCAL_ONLY** (iba spätná slučka, pevné pravidlo #17). Žiadosti bez spätnej slučky dostávajú `403 LOCAL_ONLY` bez ohľadu na autorizačný token.
 
 ### 4.1 9Koncové body smerovača (11 ciest)
 
@@ -237,7 +237,7 @@ Nainštalujte 9Router z npm. Vytvorí `DATA_DIR/services/9router/` s vlastným `
 | `409` | Už sa inštaluje (uzamknutý)                                   |
 | `500` | Inštalácia npm zlyhala — pozri `message` pre priateľskú chybu |
 
-**Poznámky:** Používa `execFile('npm', [...])` — bez shellu, bez interpolácie (tvrdé pravidlo č. 13). Chyby EACCES sa zobrazujú ako priateľské správy.
+**Poznámky:** Používa `execFile('npm', [...])` — bez shellu, bez interpolácie (tvrdé pravidlo #13). chyby EACCES sa zobrazujú ako priateľské správy.
 
 ---
 
@@ -458,16 +458,16 @@ Mux má rovnaký tvar koncového bodu ako CLIProxyAPI — no `rotate-key` route 
 
 Bifrost je backend prenosovej brány Go AI (`@maximhq/bifrost`). Používa rovnaký tvar koncového bodu ako CLIProxyAPI (žiadne `rotate-key` — Bifrost spravuje svoje vlastné kľúče poskytovateľa v `config.json` pod svojim `-app-dir`).
 
-| Metóda | Cesta                              | Popis                                                                    |
-| ------ | ---------------------------------- | ------------------------------------------------------------------------ |
-| `POST` | `/api/services/bifrost/install`    | Nainštalujte Bifrost z npm (`@maximhq/bifrost`)                          |
-| `POST` | `/api/services/bifrost/start`      | Spustiť Bifrost na porte 8080 (predvolené)                               |
-| `POST` | `/api/services/bifrost/stop`       | Zastavte Bifrost                                                         |
-| `POST` | `/api/services/bifrost/restart`    | Reštartujte Bifrost                                                      |
-| `POST` | `/api/services/bifrost/update`     | Aktualizujte na novšiu verziu                                            |
-| `GET`  | `/api/services/bifrost/status`     | Živý stav + DB                                                           |
-| `POST` | `/api/services/bifrost/auto-start` | Prepnúť automatické spustenie                                            |
-| `GET`  | `/api/services/bifrost/logs`       | SSE log tail (prostredníctvom zdieľanej dynamickej trasy `[name]/logs` ) |
+| Metóda | Cesta                              | Popis                                                      |
+| ------ | ---------------------------------- | ---------------------------------------------------------- |
+| `POST` | `/api/services/bifrost/install`    | Nainštalujte Bifrost z npm (`@maximhq/bifrost`)            |
+| `POST` | `/api/services/bifrost/start`      | Spustiť Bifrost na porte 8080 (predvolené)                 |
+| `POST` | `/api/services/bifrost/stop`       | Zastavte Bifrost                                           |
+| `POST` | `/api/services/bifrost/restart`    | Reštartujte Bifrost                                        |
+| `POST` | `/api/services/bifrost/update`     | Aktualizujte na novšiu verziu                              |
+| `GET`  | `/api/services/bifrost/status`     | Živý stav + DB                                             |
+| `POST` | `/api/services/bifrost/auto-start` | Prepnúť automatické spustenie                              |
+| `GET`  | `/api/services/bifrost/logs`       | SSE log tail (cez zdieľanú dynamickú trasu `[name]/logs` ) |
 
 **Smerovanie kabeláže:** Keď `BIFROST_BASE_URL` nie je nastavené a je spustená kontrolovaná inštancia Bifrost, `getBifrostRoutingConfig()` (v `routingBackend.ts`) automaticky použije `http://127.0.0.1:{port}` ako základ prenosu URL. Explicitné `BIFROST_BASE_URL` env má vždy prednosť.
 
@@ -481,16 +481,16 @@ Rovnaký tvar životného cyklu ako ostatné služby (`install`, `start`, `stop`
 
 open-wa (`@open-wa/wa-automate`) riadi bezhlavú inštanciu Chromium (cez Puppeteer) na automatizáciu WhatsApp Web. Používa rovnaký tvar koncového bodu ako Mux (zatiaľ bez trasy `rotate-key` ). Je riadený iba životným cyklom — nie je to smerovací cieľ, žiadna položka executor/provider 4. vrstve.
 
-| Metóda | Cesta                             | Popis                                                                    |
-| ------ | --------------------------------- | ------------------------------------------------------------------------ |
-| `POST` | `/api/services/openwa/install`    | Nainštalujte open-wa z npm (`@open-wa/wa-automate`)                      |
-| `POST` | `/api/services/openwa/start`      | Spustiť open-wa na porte 8323 (predvolené)                               |
-| `POST` | `/api/services/openwa/stop`       | Stop open-wa                                                             |
-| `POST` | `/api/services/openwa/restart`    | Reštartujte open-wa                                                      |
-| `POST` | `/api/services/openwa/update`     | Aktualizujte na novšiu verziu                                            |
-| `GET`  | `/api/services/openwa/status`     | Živý stav + DB                                                           |
-| `POST` | `/api/services/openwa/auto-start` | Prepnúť automatické spustenie                                            |
-| `GET`  | `/api/services/openwa/logs`       | SSE log tail (prostredníctvom zdieľanej dynamickej trasy `[name]/logs` ) |
+| Metóda | Cesta                             | Popis                                                      |
+| ------ | --------------------------------- | ---------------------------------------------------------- |
+| `POST` | `/api/services/openwa/install`    | Nainštalujte open-wa z npm (`@open-wa/wa-automate`)        |
+| `POST` | `/api/services/openwa/start`      | Spustiť open-wa na porte 8323 (predvolené)                 |
+| `POST` | `/api/services/openwa/stop`       | Stop open-wa                                               |
+| `POST` | `/api/services/openwa/restart`    | Reštartujte open-wa                                        |
+| `POST` | `/api/services/openwa/update`     | Aktualizujte na novšiu verziu                              |
+| `GET`  | `/api/services/openwa/status`     | Živý stav + DB                                             |
+| `POST` | `/api/services/openwa/auto-start` | Prepnúť automatické spustenie                              |
+| `GET`  | `/api/services/openwa/logs`       | SSE log tail (cez zdieľanú dynamickú trasu `[name]/logs` ) |
 
 **kľúč API :** vložené ako `WA_KEY` — open-wa generické prepísanie `WA_*` -prefixed env ho mapuje na možnosť `--key`/`-k` CLI (`dist/cli/setup.js::envArgs()`, overené podľa nainštalovaného balíka 4.76.0). Predpona `ow_` pri generovaní pomocou `generateServiceApiKey()`. open-wa prečíta kľúč späť z hlavičky `key`/`api_key` HTTP (nie `Authorization: Bearer`); `/api-docs*` je výslovne vyňatý z kontroly (`setupAuthenticationLayer` v `dist/cli/server.js`), takže zdravotná sonda nepotrebuje žiadnu autorizačnú hlavičku.
 
@@ -500,7 +500,7 @@ open-wa (`@open-wa/wa-automate`) riadi bezhlavú inštanciu Chromium (cez Puppet
 
 ### 4,7 LLMLingua koncové body (8 trás)
 
-LLMLingua je postranný vozík `@atjsh/llmlingua-2` s okamžitou kompresiou (reálny model klasifikácie tokenov ONNX, stiahnutý z Hugging Face pri prvom volaní `/compress` ). Používa rovnaký tvar koncového bodu ako Bifrost (bez kľúča API — `needsApiKey: false`, nikdy nespracúva poverenia).
+LLMLingua je postranný vozík `@atjsh/llmlingua-2` s okamžitou kompresiou (reálny model klasifikácie tokenov ONNX, stiahnutý z Hugging Face pri prvom volaní `/compress` ). Používa rovnaký tvar koncového bodu ako Bifrost (žiadny kľúč API — `needsApiKey: false`, nikdy nespracúva poverenia).
 
 | Metóda | Cesta                                          | Popis                                                                        |
 | ------ | ---------------------------------------------- | ---------------------------------------------------------------------------- |
@@ -512,7 +512,7 @@ LLMLingua je postranný vozík `@atjsh/llmlingua-2` s okamžitou kompresiou (re�
 | `GET`  | `/api/services/llmlingua/status`               | Živý stav + DB                                                               |
 | `POST` | `/api/services/llmlingua/auto-start`           | Prepnúť automatické spustenie                                                |
 | `POST` | `/api/services/llmlingua/auto-restart-adopted` | Prepnúť automatický reštart prevzatej (už existujúcej) inštancie             |
-| `GET`  | `/api/services/llmlingua/logs`                 | SSE log tail (prostredníctvom zdieľanej dynamickej trasy `[name]/logs` )     |
+| `GET`  | `/api/services/llmlingua/logs`                 | SSE log tail (cez zdieľanú dynamickú trasu `[name]/logs` )                   |
 
 **Zmluva na postranný vozík:** skript servera odhalí `GET /health` (okamžité — nečaká na modeli) a `POST /compress` (`{ text, rate }` → `{ text, compressed, ratio }`). Model sa lenivo načíta pri prvom volaní `/compress`.
 
@@ -524,17 +524,17 @@ LLMLingua je postranný vozík `@atjsh/llmlingua-2` s okamžitou kompresiou (re�
 
 sing-box má rovnaký tvar koncového bodu ako Mux — bez trasy `rotate-key`, bez vstrekovania kľúča API (`needsApiKey: false` v `bootstrap.ts`). Je riadený iba životným cyklom: nikdy nie poskytovateľom routing/LLM. `install()` stiahne oficiálny binárny súbor vydania GitHub (`SagerNet/sing-box`) pre pripnutú verziu (`SINGBOX_PINNED_VERSION` v `src/lib/services/installers/singbox.ts`) a overí jeho SHA256 oproti kontrolnému súčtu vloženému do rovnakého súboru predtým, ako ho zapíše na disk — akákoľvek iná požadovaná verzia je odmietnutá.
 
-| Metóda | Cesta                                        | Popis                                                                    |
-| ------ | -------------------------------------------- | ------------------------------------------------------------------------ |
-| `POST` | `/api/services/singbox/install`              | Stiahnite si + overte pripnuté vydanie sing-boxu                         |
-| `POST` | `/api/services/singbox/start`                | Začať sing-box (`sing-box run -c config.json`)                           |
-| `POST` | `/api/services/singbox/stop`                 | Prestaň spievať                                                          |
-| `POST` | `/api/services/singbox/restart`              | Reštartujte sing-box                                                     |
-| `POST` | `/api/services/singbox/update`               | Re-verify/reinstall pripnuté uvoľnenie                                   |
-| `GET`  | `/api/services/singbox/status`               | Živý stav + DB                                                           |
-| `POST` | `/api/services/singbox/auto-start`           | Prepnúť automatické spustenie                                            |
-| `POST` | `/api/services/singbox/auto-restart-adopted` | Prepnúť automatický reštart pre prijatý (už existujúci) proces           |
-| `GET`  | `/api/services/singbox/logs`                 | SSE log tail (prostredníctvom zdieľanej dynamickej trasy `[name]/logs` ) |
+| Metóda | Cesta                                        | Popis                                                          |
+| ------ | -------------------------------------------- | -------------------------------------------------------------- |
+| `POST` | `/api/services/singbox/install`              | Stiahnite si + overte pripnuté vydanie sing-boxu               |
+| `POST` | `/api/services/singbox/start`                | Začať sing-box (`sing-box run -c config.json`)                 |
+| `POST` | `/api/services/singbox/stop`                 | Prestaň spievať                                                |
+| `POST` | `/api/services/singbox/restart`              | Reštartujte sing-box                                           |
+| `POST` | `/api/services/singbox/update`               | Re-verify/reinstall pripnuté uvoľnenie                         |
+| `GET`  | `/api/services/singbox/status`               | Živý stav + DB                                                 |
+| `POST` | `/api/services/singbox/auto-start`           | Prepnúť automatické spustenie                                  |
+| `POST` | `/api/services/singbox/auto-restart-adopted` | Prepnúť automatický reštart pre prijatý (už existujúci) proces |
+| `GET`  | `/api/services/singbox/logs`                 | SSE log tail (cez zdieľanú dynamickú trasu `[name]/logs` )     |
 
 **zapojenie TPROXY :** `ensureSingboxTproxy()` (`src/mitm/tproxy/setup.ts`) zapíše `config.json` a spustí supervízor predtým, ako `applyTproxy()` nainštaluje pravidlá brány firewall TPROXY. Ak supervízor chýba alebo sa mu nepodarí dosiahnuť `running`, prihlási sa teraz na úrovni chyby (namiesto toho, aby ticho prehltol zlyhanie), takže operátor môže povedať, že pravidlá TPROXY boli aplikované bez toho, aby za nimi stál funkčný poslucháč.
 
@@ -556,9 +556,7 @@ Tento proxy:
 - Z odpovede odoberie `set-cookie`, `content-security-policy`, `x-frame-options`, `cross-origin-*`
 - Prepíše odpovede HTML na vloženie `<base href>` a normalizuje absolútne cesty (`/foo` → `/dashboard/.../embed/foo`)
 
-Aktualizácie WebSocket pre vstavaný dashboard sú spracované sprievodným serverom na vyhradenom porte (pozri `src/lib/services/embedWsProxy.ts`).
-
-Každá inovácia je autorizovaná pred otvorením tunela s rovnakými pravidlami ako HTTP embed route: peer musí byť loopback bez reverznej proxy hlavičky presmerovania, `Origin` prehliadača musí byť pôvodom dashboardu (`LIVE_WS_ALLOWED_ORIGINS` / `LIVE_WS_ALLOWED_HOSTS` rozširujú predvolené nastavenia loopback) a volajúci potrebuje reláciu dashboardu alebo kľúč API v rozsahu správy, pokiaľ nie je zakázané prihlásenie do dashboardu.
+Aktualizácie WebSocket pre vstavaný dashboard sú spracované sprievodným serverom na vyhradenom porte (pozri `src/lib/services/embedWsProxy.ts`). Každá aktualizácia je autorizovaná pred otvorením tunela s rovnakými pravidlami ako cesta vkladania HTTP : partner musí mať spätnú slučku bez záhlavia presmerovania reverznej proxy, `Origin` prehliadača musí byť pôvodom ovládacieho panela (`LIVE_WS_ALLOWED_ORIGINS` / `LIVE_WS_ALLOWED_HOSTS` rozširujú predvolené hodnoty spätnej slučky) a volajúci potrebuje reláciu ovládacieho panela alebo kľúč API v rozsahu správy, pokiaľ nie je zakázané prihlásenie na ovládací panel.
 
 **Zabezpečenie:** Vložené proxy trasy sú klasifikované pod `LOCAL_ONLY_API_PREFIXES` a je možné ich získať iba zo spätnej slučky. Útočník, ktorý získa JWT cez tunel Cloudflare/Ngrok nemôže proxy do vstavaných služieb.
 
@@ -854,65 +852,44 @@ predvoleným portom 20128 služby OmniRoute.
 
 ---
 
-## 8. Často kladené otázky
+## 8. FAQ
 
-**Otázka: Môžem sprístupniť koncové body vstavaných služieb klientom mimo rozhrania loopback?**
+**Otázka: Môžem sprístupniť koncové body vstavaných služieb klientom bez spätnej slučky?**
 
-Nie. Úroveň LOCAL_ONLY je zámerná (pevné pravidlo č. 17). Trasy, ktoré môžu spustiť
-`npm install` alebo vytvoriť procesy `node`, nesmú byť dostupné pre komunikáciu mimo
-rozhrania loopback, pretože JWT uniknutý prostredníctvom tunela (Cloudflare, Ngrok, Tailscale) by
-inak umožnil ľubovoľné vytváranie procesov. Pre
-`/api/services/` neexistuje žiadna výnimka — na rozdiel od `/api/mcp/` je táto trasa vylúčená
-zo zoznamu výnimiek pre rozsah správy. Pozrite si `docs/security/ROUTE_GUARD_TIERS.md`.
+Nie. Úroveň LOCAL_ONLY je zámerná (tvrdé pravidlo #17). Cesty, ktoré môžu vyvolať procesy `npm install` alebo spawn `node` nesmú byť dosiahnuteľné z prevádzky bez spätnej slučky, pretože únik JWT cez tunel (Cloudflare, Ngrok, Tailscale) by inak umožnil spúšťanie ľubovoľného procesu. Na rozdiel od `/api/mcp/` neexistuje žiadne vyňatie `/api/services/` —, je vyňaté zo zoznamu vynechaných oblastí správy. Pozri `docs/security/ROUTE_GUARD_TIERS.md`.
 
 ---
 
-**Otázka: Budú 9Router a CLIProxyAPI dostupné v produkčných/cloudových nasadeniach?**
+**Otázka: Budú 9Router a CLIProxyAPI dostupné v nasadení production/cloud ?**
 
-Áno. Obe služby používajú rovnaký model uprednostňujúci lokálne prostredie ako samotný OmniRoute. Sú spustené
-na rovnakom počítači a komunikujú cez rozhranie loopback. „Produkcia“ tu znamená VPS
-alebo lokálny server, na ktorom je nasadený OmniRoute, nie vzdialeného cloudového poskytovateľa.
+áno. Obe služby sa riadia rovnakým lokálnym modelom ako samotná OmniRoute. Bežia na rovnakom stroji a komunikujú cez slučku. „Produkcia“ tu znamená VPS alebo lokálny server, kde je nasadený OmniRoute, nie vzdialený poskytovateľ cloudu.
 
 ---
 
-**Otázka: Ako môžem ladiť supervisor?**
+**Otázka: Ako odladím supervízora?**
 
-1. Sledujte výstup streamu protokolov SSE: `curl -N http://localhost:20128/api/services/9router/logs`.
-2. Skontrolujte štruktúrované protokoly vo výstupe pino aplikácie OmniRoute, filtrované podľa
-   menného priestoru `service:supervisor`.
-3. Skontrolujte riadok DB: `sqlite3 ~/.omniroute/omniroute.db "SELECT * FROM version_manager WHERE tool='9router'"`.
-4. Pomocou `GET /api/services/9router/status` zobrazte v jednom volaní aktuálny živý stav, PID, stav služby
-   a `lastError`.
+1. Zostatok streamu denníka SSE : `curl -N http://localhost:20128/api/services/9router/logs`.
+2. Skontrolujte štruktúrované protokoly vo výstupe pino OmniRoute filtrovanom podľa priestoru názvov `service:supervisor`.
+3. Skontrolujte riadok DB : `sqlite3 ~/.omniroute/omniroute.db "SELECT * FROM version_manager WHERE tool='9router'"`.
+4. Použite `GET /api/services/9router/status` na zobrazenie aktuálneho živého stavu, PID, zdravia a `lastError` v jednom hovore.
 
 ---
 
-**Otázka: Supervisor zobrazuje `health: "degraded"` alebo `health: "unknown"`, ale stav je `"running"`. Je to problém?**
+**Otázka: Vedúci ukazuje `health: "degraded"` alebo `health: "unknown"` ale stav je `"running"`. Je to problém?**
 
-`"degraded"` znamená, že kontrola stavu vrátila odpoveď inú ako 200. `"unknown"` znamená, že ešte
-nebola dokončená žiadna kontrola (súbeh s prvým dopytovaním). Oba stavy sú počas spúšťania prechodné.
-Ak stav zostane `"degraded"` dlhšie než `healthIntervalMs * 3` ms po
-`"running"`, vstavaná služba je spustená, ale jej HTTP API neodpovedá. Skontrolujte,
-či je port v odpovedi so stavom správny a či služba na danom porte skutočne
-počúva.
+`"degraded"` znamená, že zdravotná sonda vrátila odpoveď non-200. `"unknown"` znamená, že ešte nebola dokončená žiadna sonda (preteky s prvým prieskumom). Obe sú počas spúšťania prechodné. Ak stav zostane `"degraded"` dlhšie ako `healthIntervalMs * 3` ms po `"running"`, vstavaná služba je spustená, ale jej HTTP API neodpovedá. Skontrolujte, či je port v odpovedi stavu správny a či služba na tomto porte skutočne počúva.
 
 ---
 
-**Otázka: Môžem zmeniť API kľúč služby 9Router bez úplného reštartu?**
+**Otázka: Môžem zmeniť kľúč 9Router API bez úplného reštartu?**
 
-Nie. API kľúč sa službe 9Router odovzdáva prostredníctvom premennej prostredia pri vytvorení procesu.
-Premenné prostredia nemožno v spustenom procese meniť. `POST .../rotate-key`
-automaticky zastaví a reštartuje službu, aby sa nový kľúč použil. Rotácia kľúča
-sa prejaví v rámci hodnoty `stopTimeoutMs` služby (predvolene 15 s) plus čas potrebný
-na jej spustenie.
+Nie. Kľúč API je odovzdaný do 9Router cez premennú prostredia v čase spawnovania. Premenné prostredia nemožno zmeniť v spustenom procese. `POST .../rotate-key` automaticky zastaví a reštartuje službu, aby sa použil nový kľúč. Otočenie kľúča sa prejaví v rámci `stopTimeoutMs` služby (predvolene 15 s) plus jej čas spustenia.
 
 ---
 
-**Otázka: Aký je limit kruhového zásobníka a čo sa stane, keď sa zaplní?**
+**Otázka: Aký je limit prstencovej vyrovnávacej pamäte a čo sa stane, keď sa naplní?**
 
-Každá služba má vyhradený 5 MB kruhový zásobník. Keď je zásobník plný, najstaršie
-riadky protokolu sa odstránia, aby sa uvoľnilo miesto pre nové. Udalosť SSE `snapshot` vráti
-najnovšie riadky v rámci limitu `tail`. Protokoly sa neukladajú na disk, pokiaľ
-v riadku DB nie je nastavená hodnota `logsBufferPath`.
+Každá služba má vyhradenú vyrovnávaciu pamäť 5 MB. Keď je vyrovnávacia pamäť plná, najstaršie línie denníka sa vyradia, aby sa uvoľnilo miesto pre nové. Udalosť SSE `snapshot` vráti najnovšie riadky v rámci limitu `tail`. Protokoly sa neuložia na disk, pokiaľ nie je v riadku DB nastavené `logsBufferPath`.
 
 ---
 

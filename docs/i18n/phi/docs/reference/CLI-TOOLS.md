@@ -4,15 +4,13 @@
 
 ---
 
-Huling na-update: 2026-08-23
-
-OmniRoute ay sumasama sa tatlong kategorya ng mga tool CLI na nakakalat sa tatlong nakalaang pahina ng dashboard:
+OmniRoute ay isinasama sa tatlong kategorya ng mga CLI tool na nakakalat sa tatlong nakalaang pahina ng dashboard:
 
 | Pahina         | Ruta                    | Konsepto                                                                                      | Bilangin                |
 | -------------- | ----------------------- | --------------------------------------------------------------------------------------------- | ----------------------- |
 | **CLI Code's** | `/dashboard/cli-code`   | Mga tool sa pag-coding na itinuturo mo sa OmniRoute (Client → CLI → OmniRoute → Provider)     | 26                      |
 | **CLI Ahente** | `/dashboard/cli-agents` | Mga autonomous na ahente na itinuturo mo sa OmniRoute (parehong daloy, mas malawak na saklaw) | 11                      |
-| **ACP Ahente** | `/dashboard/acp-agents` | CLIs na lumalabas OmniRoute bilang backend sa pamamagitan ng stdio/ACP (reverse flow)         | tingnan ang pagpapatala |
+| **ACP Ahente** | `/dashboard/acp-agents` | CLIs na ibinubunga OmniRoute bilang backend sa pamamagitan ng stdio/ACP (reverse flow)        | tingnan ang pagpapatala |
 
 Nagre-redirect ang mga legacy na ruta sa pamamagitan ng 308: `/dashboard/cli-tools` → `/dashboard/cli-code`, `/dashboard/agents` → `/dashboard/acp-agents`.
 

@@ -4,7 +4,7 @@
 
 ---
 
-> **Ẹya:** v3.8.44** Imudojuiwọn to kẹhin:** 2026-10-28** Olugbo:** Awọn onimọ-ẹrọ n ṣafikun, ṣetọju, tabi ṣatunṣe awọn iṣẹ ifibọ (9Router, CLIProxyAPI, Mux, Bifrost, open-wa, LLMLingua, apoti orin).
+> **Ẹya:** v3.8.44** Olugbo:** Awọn onimọ-ẹrọ n ṣafikun, ṣetọju, tabi ṣatunṣe awọn iṣẹ ifibọ (9Router, CLIProxyAPI, Mux, Bifrost, open-wa, LLMLingua, apoti orin).
 
 Awọn iṣẹ ti a fi sinu jẹ awọn irinṣẹ ẹgbẹ ti o fi sori ẹrọ ni agbegbe ti o fi sori ẹrọ OmniRoute, ṣe abojuto, ati ṣiṣafihan bi awọn ibi-afẹde ipa ọna kilasi akọkọ. Ko dabi awọn olupese ita (eyiti o de lori intanẹẹti nipasẹ awọn bọtini API ), awọn iṣẹ ifibọ ṣiṣẹ lori ẹrọ kanna bi OmniRoute ati ibaraẹnisọrọ lori loopback.
 
@@ -209,7 +209,7 @@ spawn kan ṣoṣo; ẹni tó pè lẹ́ẹ̀kejì yóò dúró, yóò sì dá i
 
 ## 4. API itọkasi
 
-Gbogbo awọn ipa ọna labẹ `/api/services/` wa**LOCAL_ONLY** (loopback nikan, ofin lile # 17). Awọn ibeere ti kii ṣe loopback gba `403 LOCAL_ONLY` laibikita aami auth.
+Gbogbo awọn ipa ọna labẹ `/api/services/` wa**LOCAL_ONLY** (loopback nikan, ofin lile #17). Awọn ibeere ti kii ṣe loopback gba `403 LOCAL_ONLY` laibikita ami auth.
 
 ### 4.1 9 Awọn aaye ipari olulana (awọn ipa-ọna 11)
 
@@ -236,7 +236,7 @@ Fi sori ẹrọ 9Router lati npm. Ṣẹda `DATA_DIR/services/9router/` pẹlu `
 | `409` | Ti nfi sori ẹrọ tẹlẹ (titiipa tiipa)                   |
 | `500` | npm fi sori ẹrọ kuna — wo `message` fun aṣiṣe ọrẹ      |
 
-**Awọn akọsilẹ:** Nlo `execFile('npm', [...])` — ko si ikarahun, ko si interpolation (ofin lile #13). awọn aṣiṣe EACCES ti wa ni oju bi awọn ifiranṣẹ ọrẹ.
+**Awọn akọsilẹ:** `execFile('npm', [...])` — ko si ikarahun, ko si interpolation (ofin lile #13). awọn aṣiṣe EACCES ti farahan bi awọn ifiranṣẹ ọrẹ.
 
 ---
 
@@ -539,9 +539,9 @@ apoti orin ni apẹrẹ ipari kanna bi Mux — ko si ọna `rotate-key`, ko si a
 
 ---
 
-### 4.9 Aṣoju yiyipada (fibọ dasibodu olulana 9)
+### 4.9 Aṣoju yiyipada (fi sabe dasibodu olulana 9)
 
-Dasibodu naa ṣe ifibọ UI oju opo wẹẹbu 9Router ninu iframe nipasẹ aṣoju yiyipada inu ni:
+Dasibodu naa ṣe ifibọ UI oju opo wẹẹbu 9Router inu iframe nipasẹ aṣoju yiyipada inu ni:
 
 ```
 GET|POST|... /dashboard/providers/services/9router/embed/[...path]
@@ -555,11 +555,9 @@ Aṣoju yii:
 - Awọn ṣiṣan `set-cookie`, `content-security-policy`, `x-frame-options`, `cross-origin-*` lati idahun
 - Tun awọn idahun HTML si abẹrẹ `<base href>` ati ṣe deede awọn ipa ọna pipe (`/foo` → `/dashboard/.../embed/foo`)
 
-awọn iṣagbega WebSocket fun dasibodu ifibọ ni a mu nipasẹ olupin ẹlẹgbẹ kan lori ibudo iyasọtọ (wo `src/lib/services/embedWsProxy.ts`).
+awọn iṣagbega WebSocket fun dasibodu ifibọ ni a mu nipasẹ olupin ẹlẹgbẹ kan lori ibudo iyasọtọ (wo `src/lib/services/embedWsProxy.ts`). Gbogbo igbesoke ni a fun ni aṣẹ ṣaaju ki oju eefin naa ṣii, pẹlu awọn ofin kanna bi ọna ifibọ HTTP : ẹlẹgbẹ gbọdọ jẹ loopback laisi akọsori itusilẹ-aṣoju, aṣawakiri `Origin` kan gbọdọ jẹ ipilẹṣẹ dasibodu kan (`LIVE_WS_ALLOWED_ORIGINS` / `LIVE_WS_ALLOWED_HOSTS` fa awọn aiyipada loopback fa), ati pe olupe naa nilo igba dasibodu kan tabi bọtini API iṣakoso- dopin kan ayafi ti iwọle dasibodu.
 
-Gbogbo igbesoke ni a fun ni aṣẹ ṣaaju ki oju eefin naa ṣii, pẹlu awọn ofin kanna bi ọna ifibọ HTTP : ẹlẹgbẹ gbọdọ jẹ loopback laisi akọsori itusilẹ-aṣoju, `Origin` aṣawakiri kan gbọdọ jẹ ipilẹṣẹ dasibodu (`LIVE_WS_ALLOWED_ORIGINS` / `LIVE_WS_ALLOWED_HOSTS` fa awọn aiyipada loopback fa), ati pe olupe naa nilo igba dasibodu kan tabi bọtini API iṣakoso-scope kan ayafi ti iwọle dasibodu.
-
-**Aabo:** Awọn ipa-ọna aṣoju ti a fiwe si jẹ tito lẹtọ labẹ `LOCAL_ONLY_API_PREFIXES` ati pe o le de ọdọ lati loopback nikan. Olukọni ti o gba JWT nipasẹ oju eefin Cloudflare/Ngrok ko le ṣe aṣoju sinu awọn iṣẹ ifibọ.
+**Aabo:** Awọn ipa-ọna aṣoju ti a fiwe si jẹ ipin labẹ `LOCAL_ONLY_API_PREFIXES` ati pe o le de ọdọ lati loopback nikan. Olukọni ti o gba JWT nipasẹ oju eefin Cloudflare/Ngrok ko le ṣe aṣoju sinu awọn iṣẹ ifibọ.
 
 ---
 

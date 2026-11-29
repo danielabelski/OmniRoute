@@ -4,7 +4,7 @@
 
 ---
 
-> **事实来源：** `src/lib/db/reasoningCache.ts`, `open-sse/services/reasoningCache.ts`**最后更新：** 2026-06-28 — v3.8.40
+> **事实来源：** `src/lib/db/reasoningCache.ts`, `open-sse/services/reasoningCache.ts`
 
 OmniRoute捕获由思维模式模型生成的助手`reasoning_content` ，并在上游提供者需要时在多轮请求上透明地重放它。这消除了严格的提供者在客户端的对话历史记录缺少前一轮推理时引发的HTTP 400 错误。
 

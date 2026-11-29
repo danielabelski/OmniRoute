@@ -233,33 +233,41 @@ Claude 與 Claude Code 相容的路由會為 Opus 和 Sonnet
 
 ---
 
-## 🎨 組合
+## 🎨組合
 
-你可以在 **儀表板 → 組合** 中拖曳每張卡片上的控點，直接重新排列組合卡片。順序會儲存在 SQLite 中，並在重新載入時還原。
+您可以直接重新排序組合卡**儀表板→組合**拖曳每張卡上的手把。該訂單儲存在SQLite中並在重新加載時恢復。
 
-### 範例 1：最大化運用訂閱 → 低價備援
+### 尋找提供者、型號或帳戶
 
-```
-儀表板 → 組合 → 建立新組合
+在建立或編輯組合中，逐步提供者、模型、帳戶和組合引用選取器包含本機搜尋欄位。按顯示的名稱、識別碼、提供者別名或模型來源進行搜索，然後按一下結果或使用箭頭鍵和 Enter。多個搜尋詞必須全部匹配。清除搜尋或按 Esc 鍵會使所選值保持不變。
 
-名稱：premium-coding
-模型：
-  1. cc/claude-opus-4-7（主要訂閱模型）
-  2. glm/glm-4.7（低價備援，$0.6/1M）
-  3. minimax/MiniMax-M2.7（最便宜的後備模型，$0.3/1M）
+搜尋時自動帳戶選擇保持可見。其可選帳戶限制清單有一個單獨的篩選器：可見結果以外的選定帳戶保持選取狀態，並且計數包括它們。當電子郵件隱私處於啟用狀態時，隱藏的電子郵件片段無法搜尋。像往常一樣新增步驟並儲存組合；輸入查詢不會儲存或測試任何內容。
 
-在 CLI 中使用：premium-coding
-```
+相同的本機搜尋可用於連接測試模型、自訂CLI預設和別名模型以及已儲存的代理程式選擇。現有的保存、應用和測試操作保持獨立。
 
-### 範例 2：僅使用免費模型（零成本）
+### 範例 1：最大化訂閱→廉價備份
 
 ```
-名稱：free-combo
-模型：
-  1. if/kimi-k2.7-code（列為免費存取；可能受提供者限制）
-  2. kr/qwen3-coder-next（Kiro 免費後備模型）
+Dashboard → Combos → Create New
 
-成本：目前列為 $0；條款與可用性可能有所變更
+Name: premium-coding
+Models:
+  1. cc/claude-opus-4-7 (Subscription primary)
+  2. glm/glm-4.7 (Cheap backup, $0.6/1M)
+  3. minimax/MiniMax-M2.7 (Cheapest fallback, $0.3/1M)
+
+Use in CLI: premium-coding
+```
+
+### 範例 2：僅免費（零成本）
+
+```
+Name: free-combo
+Models:
+  1. if/kimi-k2.7-code (listed free access; provider limits may apply)
+  2. kr/qwen3-coder-next (Kiro free fallback)
+
+Cost: currently listed as $0; terms and availability may change
 ```
 
 ---
@@ -419,7 +427,7 @@ omniroute autostart disable
 ### VPS部署
 
 ```bash
-git clone https://github.com/diegosouzapw/OmniRoute.git
+git clone https://github.com/cheaper-inference/OmniRoute.git
 cd OmniRoute && npm install && npm run build
 
 export JWT_SECRET="your-secure-secret-change-this"
@@ -501,8 +509,8 @@ depends="openssl"
 short_desc="Universal AI gateway with smart routing for multiple LLM providers"
 maintainer="zenobit <zenobit@disroot.org>"
 license="MIT"
-homepage="https://github.com/diegosouzapw/OmniRoute"
-distfiles="https://github.com/diegosouzapw/OmniRoute/archive/refs/tags/v${version}.tar.gz"
+homepage="https://github.com/cheaper-inference/OmniRoute"
+distfiles="https://github.com/cheaper-inference/OmniRoute/archive/refs/tags/v${version}.tar.gz"
 checksum=009400afee90a9f32599d8fe734145cfd84098140b7287990183dde45ae2245b
 system_accounts="_omniroute"
 omniroute_homedir="/var/lib/omniroute"
@@ -703,7 +711,7 @@ curl -X POST http://localhost:20128/api/provider-models \
 2. **姓名**：節點的顯示標籤。
 3. **前綴**：路由名稱。客戶端將模型稱為`<prefix>/<model>`，因此前綴為`mygw`節點服務`mygw/gpt-4o-mini`。必需的;沒有字元限制。
 4. **API型**：網關服務的端點系列（聊天完成、回應、嵌入、音訊、影像）。
-5. **基地URL** ： API根，直到並包括`/v1` （例如`https://gateway.example.com/v1`），而不是完整的`/chat/completions`路徑。具有非標準路徑的網關將其設定為**進階設定**（聊天路徑，模型路徑）。
+5. **基地URL** ： API根目錄，直到並包括`/v1` （例如`https://gateway.example.com/v1`），而不是完整的`/chat/completions`路徑。具有非標準路徑的網關將其設定為**進階設定**（聊天路徑，模型路徑）。
 6. 這**API密鑰（用於檢查）**字段僅測試連接。創建節點後，打開並使用**新增連接**儲存請求將使用的金鑰。
 
 節點獲得`openai-compatible-<apiType>-<uuid>`形式的內部 id；您永遠不需要鍵入它，前綴是公共名稱。
@@ -870,12 +878,12 @@ curl http://localhost:20128/api/models/catalog
 - `least-used`和`cost-optimized`
 - `auto` —對所有考生進行分數驅動
 - `lkgp` （最後一個已知的良好提供者） —固定到最後一個成功的提供者，然後退回到規則
-- `context-optimized` —選擇具有最大自由上下文視窗的模型
-- `context-relay` —連結長上下文模型以進行後續回合
+- `context-optimized` —首先嘗試具有最大已知上下文視窗的模型
+- `context-relay` —優先順序加上對話轉移到另一個帳戶時的移交摘要
 
 #### 外部黏性會話標頭
 
-對於外部會話關聯（例如，反向代理後面的Claude Code/Codex代理），發送：
+對於外部會話親和性（例如，反向代理後面的Claude Code/Codex代理），發送：
 
 ```http
 X-Session-Id: your-session-key
@@ -921,7 +929,7 @@ Chain: production-fallback
 
 非常適合編碼代理（OpenCode、 Claude Code、 Cursor、 Cline）。最初路由到前緣推理模型，在配額耗盡或錯誤時回退到快速編碼模型。
 
-- **儀表板**：組合→新組合→名稱： `agent-coding` →策略： `Priority`
+- **儀表板**：連擊→新連擊→名稱： `agent-coding` →策略： `Priority`
 - **型號**:
   1. `claude/claude-sonnet-4-6` （主要編碼代理）
   2. `openai/gpt-4o` （二次高容量後備）
@@ -988,7 +996,7 @@ OmniRoute透過五個元件實現提供者層級彈性：
    - **使用上游重試提示**—尊重權威`Retry-After`或提供時重置提示
    - **最大退避步數**—重複失敗的最大指數退避級別
 
-3. **提供者斷路器**—追蹤端對端提供程式故障，將提供者標記為在配置的警告閾值處降級，並在達到配置的故障閾值時開啟斷路器：
+3. **提供者斷路器**—追蹤端對端提供者故障，將提供者標記為在配置的警告閾值處降級，並在達到配置的故障閾值時打開斷路器：
    - **退化閾值**—進入`DEGRADED`之前連續提供者失敗
    - **失敗閾值**—進入`OPEN`之前連續提供者失敗
    - **重置超時**—再次測試提供者之前的時間窗口
@@ -1318,34 +1326,36 @@ curl -X POST http://localhost:20128/api/keys -H "Authorization: Bearer $OMNIROUT
 
 ---
 
-## 💻 內部 CLI
+## 💻內部CLI
 
-OmniRoute 內建內部 CLI（`omniroute …`），用於設定、診斷與執行階段控制。這與儀表板中的「CLI 工具」頁面**不同**；該頁面用於設定第三方 CLI（Claude Code、Cursor、Codex、Cline 等），讓它們能與 OmniRoute 通訊。
+OmniRoute附帶一個內部CLI (`omniroute …`)，用於設定、診斷和運行時控制。這是**separate from the "CLI Tools" page in the dashboard** ，它配置第三方CLIs （Claude代碼、 Cursor、 Codex、 Cline，...），以便他們可以與OmniRoute對話。
 
 ```bash
-omniroute setup                    # 互動式精靈（密碼、提供者、組合）
-omniroute setup --non-interactive  # 適用於 CI
-omniroute doctor                   # 健康狀態診斷（資料目錄、資料庫、提供者、連接埠）
-omniroute providers available      # 列出支援的提供者
-omniroute providers list           # 列出已設定的連線
-omniroute providers test <id>      # 即時測試提供者連線
-omniroute combos list              # 列出組合
-omniroute combos switch <name>     # 設定預設組合
-omniroute models                   # 列出可用模型（--json、--search）
-omniroute keys add | list | remove # 從終端機管理 API 金鑰
-omniroute backup                   # 建立設定與資料庫快照
-omniroute restore [<timestamp>]    # 從快照還原
-omniroute health                   # 詳細健康狀態（斷路器、快取、記憶體）
-omniroute quota                    # 提供者配額使用情況
-omniroute mcp status               # MCP 伺服器狀態
-omniroute a2a status               # A2A 伺服器狀態
-omniroute tunnel list|create|stop  # Cloudflare/Tailscale/ngrok 通道
-omniroute reset-password           # 重設管理員密碼
-omniroute --mcp                    # 透過 stdio 啟動 MCP 伺服器
-omniroute --port 3000              # 在自訂連接埠上啟動伺服器
+omniroute setup                    # Interactive wizard (password, providers, combos)
+omniroute setup --non-interactive  # CI-friendly
+omniroute doctor                   # Local diagnostics (config, DB, ports, Node runtime, native deps)
+omniroute chat "<prompt>"          # One-shot chat prompt (also --file / --stdin)
+omniroute repl                     # Interactive terminal chat (/model, /combo, /skill, /memory)
+omniroute providers available      # List supported providers
+omniroute providers list           # List configured connections
+omniroute providers test <id>      # Live test a provider connection
+omniroute combos list              # List combos
+omniroute combos switch <name>     # Set default combo
+omniroute models                   # List available models (--json, --search)
+omniroute keys add | list | remove # Manage API keys from the terminal
+omniroute backup                   # Snapshot config + DB
+omniroute restore [<timestamp>]    # Restore from a snapshot
+omniroute health                   # Detailed health (breakers, cache, memory)
+omniroute quota                    # Provider quota usage
+omniroute mcp status               # MCP server status
+omniroute a2a status               # A2A server status
+omniroute tunnel list|create|stop  # Cloudflare/Tailscale/ngrok tunnels
+omniroute reset-password           # Reset the admin password
+omniroute --mcp                    # Start MCP server over stdio
+omniroute --port 3000              # Start the server on a custom port
 ```
 
-提示：將 `omniroute doctor --json` 與監控工具搭配使用，以便在提供者連線狀態異常時發出警示。
+提示：將`omniroute doctor --json`與您的監控工具配對，以針對損壞的本機安裝發出警報。 `doctor`不測試提供者連線；使用`omniroute providers test <id>`來實現這一點。
 
 ---
 
